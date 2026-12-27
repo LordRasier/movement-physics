@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Movement Physics · LordRasier</title>
+<style>
+*{box-sizing:border-box}html{background:#0b1820;color:#f1f7ec;font:15px/1.45 system-ui,sans-serif;--lime:#d2fa32;--ink:#10202a;--line:#304956;--muted:#a6c0c9;--panel:#142731}
+body{margin:0}button,input,select{font:inherit;color:inherit;accent-color:var(--lime)}button,select,input[type=search]{cursor:pointer;background:#1e3440;border:1px solid var(--line);border-radius:7px;font-size:14px;padding:10px 14px}
+button{font-weight:650;touch-action:manipulation}button:hover,select:hover{border-color:#75929d;background:#294450}
+:focus-visible{outline:3px solid #69deee;outline-offset:2px}button:active{transform:translateY(1px)}
+:is(button.on,button.primary,button.pressed){color:var(--ink);background:var(--lime);border-color:var(--lime)}
+[hidden]{display:none!important}main,header>div{width:min(1260px,94%);margin:auto}header{background:#10212b;border-bottom:1px solid var(--line)}
+header>div,nav,.row,.tools,.brand,.readout,.tabbar,.bar,.head,.transport,.pad{display:flex;align-items:center;gap:10px}
+header>div,.row,.bar,.head{justify-content:space-between}header>div{padding:18px 0}
+.brand{font-size:17px;font-weight:850;letter-spacing:.03em;text-transform:uppercase;line-height:1}.brand i{display:block;transform:skew(-24deg);background:var(--lime);height:23px;width:7px;box-shadow:11px 0 var(--lime),22px 0 var(--lime);margin:0 21px 0 6px}
+.brand b,.lime,output{color:var(--lime)}nav{gap:5px}nav button{padding:9px 16px;background:transparent;border-color:transparent}
+main{padding:25px 0 20px}.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(365px,36%);align-items:start}
+article,aside{min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+small,.mono,output,.index,.num,.legend{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.04em}
+small,.legend{letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.03em;line-height:1.12;font-size:clamp(25px,2.1vw,36px)}
+p{color:#bed1d7;line-height:1.5}.videobox{background:#0d1e28}
+video{display:block;width:100%;max-height:min(71vh,730px);object-fit:contain;margin:auto;cursor:pointer}
+.transport{padding:11px 15px;background:var(--panel);border-top:1px solid var(--line)}
+.transport button{padding:7px 10px;min-width:35px}.transport input{flex:1;min-width:32px}
+.transport select{padding:7px}.transport .mono{white-space:nowrap}.caption{padding:16px 5px 6px;display:flex;gap:16px}
+.caption p{max-width:68ch}.legend{display:block;color:var(--lime);white-space:nowrap;padding-top:3px}
+.asidehead{padding:19px 20px 15px}.asidehead p{font-size:14px;margin-top:6px}
+.head{margin:0 0 14px}.index{color:var(--lime);font-size:13px}.tools{margin-top:13px}.tools input,select{min-width:0}
+.tools input{width:55%;cursor:text}.tools select{width:45%}input::placeholder{color:#a2b8c1}
+#items{overflow:auto;height:clamp(325px,calc(71vh - 115px),630px);padding:1px 10px 12px;scrollbar-color:#577680 transparent}
+#items button{display:flex;align-items:center;width:100%;gap:13px;text-align:left;background:none;border-color:transparent;padding:10px 11px;font-weight:550}
+#items button:hover{background:#203a47}#items button.on{background:#283e43;color:var(--lime);border-color:#587443}
+.num{color:#9fbac2;font-size:13px}button.on .num{color:var(--lime)}#items small{display:block;margin:15px 12px 6px;padding-top:15px;border-top:1px solid var(--line)}
+#items small:first-child{margin-top:0}#items p{padding:19px}.arrow{margin-left:auto;color:var(--lime)}
+#lab .head{flex-wrap:wrap}.bar{padding:14px 18px;flex-wrap:wrap}.bar .row{gap:6px}
+#lab select,#lab .bar button{padding:7px 10px}
+canvas{display:block;width:100%;height:auto;outline:0}.readout{gap:0;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.readout div{flex:1;padding:0 15px;border-right:1px solid var(--line)}.readout div:last-child{border-right:0}
+.readout strong{display:block;font-size:clamp(17px,1.5vw,23px);font-variant-numeric:tabular-nums}
+#tune{padding:19px}#profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+#profiles button{padding:8px 3px;font-size:13px}.desc{font-size:14px;min-height:43px}
+#knobs{display:grid;gap:11px;padding:16px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+#knobs label{font-size:14px;display:flex;justify-content:space-between;align-items:center}output{font-size:13px}
+input[type=range]{cursor:pointer;width:100%;margin:0;display:block;height:20px}
+.pad{padding:14px 15px;user-select:none}.pad button{flex:1;touch-action:none;min-height:47px;font-weight:700}
+.pad button:last-child{flex:1.8;border-color:#9ab958;color:var(--lime)}.pad button.pressed:last-child{color:var(--ink)}
+.help{padding:15px 4px;color:var(--muted);font-size:14px}kbd{border:1px solid #4f6a7a;border-radius:4px;padding:1px 5px;background:var(--panel);color:#e3eeee}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:13px 0;color:var(--muted);font-size:12px}
+@media(min-width:1600px){.grid{grid-template-columns:minmax(0,1fr) 410px}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:15px}main,header>div{width:min(94%,740px)}
+#items{height:370px}#knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px}video{max-height:67vh}.caption{padding-top:10px}}
+@media(max-width:580px){main{padding-top:13px}header>div{flex-direction:column;align-items:stretch;padding:14px 0 11px;gap:14px}.brand{font-size:15px}.brand i{height:18px}nav button{flex:1;padding:7px 3px}video{max-height:unset}.transport{gap:5px;padding:10px 7px}.transport button{padding:7px;min-width:30px}.transport select{font-size:12px;padding:8px 2px}.transport .mono{font-size:11px}
+.caption{gap:6px;display:block}.caption p{font-size:14px;margin-top:5px}#tune,.asidehead{padding:14px}.pad{padding:10px;gap:6px}.pad button{padding:8px}.bar{padding:10px}.readout div{padding:0 7px}
+.readout small{font-size:9px}.readout strong{font-size:15px}#knobs{grid-template-columns:1fr}.readout{padding:12px 0}.help{line-height:1.85}#items button{font-size:13px}.grid{gap:10px}}
+</style>
+<header><div><div class="brand"><i></i><span>Movement <b>Physics</b></span></div><nav aria-label="Mode"><button id="galleryTab" class="on">Studies</button><button id="labTab">Playable lab</button></nav></div></header>
+<main>
+<section id="gallery" class="grid" aria-label="Comparison studies">
+<article><div class="panel videobox"><video muted playsinline loop aria-label="Paired comparison"></video>
+<div class="transport"><button id="play" class="primary" aria-label="Play">▶</button>
+<button id="prev" aria-label="Previous study">❮</button><button id="next" aria-label="Next study">❯</button>
+<input id="seek" aria-label="Seek in seconds" type="range" min="0" max="4" step=".01" value="0">
+<span id="clock" class="mono">0.00 s</span>
+<select id="rate" aria-label="Playback rate"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div></div>
+<div class="caption" aria-live="polite"><span id="tag" class="legend"></span><p id="note"></p></div></article>
+<aside class="panel"><div class="asidehead"><div class="head"><h1>Motion studies</h1><span class="index" id="total">44 / 44</span></div>
+<p>40 techniques and 4 circuits. Compare <b style="color:#ffbd55">A</b> and <b class="lime">B</b> on the same clock. One H is the cube’s standing height.</p>
+<div class="tools"><input type="search" id="find" placeholder="Find a study" aria-label="Search studies"><select id="family" aria-label="Family"><option value="">All families</option></select></div></div><div id="items"></div></aside>
+</section>
+<section class="grid" id="lab" hidden aria-label="Playable lab">
+<article><div class="panel">
+<div class="bar"><h2>Test track</h2><div class="row"><select id="course" aria-label="Course"></select><button id="reset">Reset run</button></div></div>
+<canvas id="stage" tabindex="0" width="1344" height="688" aria-label="Playable platform course. Move left or right, hold jump for a full arc and press down for fast fall."></canvas>
+<div class="readout"><div><small>Speed · H/s</small><strong id="speedVal"></strong></div><div><small>Height · H</small><strong id="yVal"></strong></div><div><small>Peak · H</small><strong id="peakVal"></strong></div><div><small>Air · s</small><strong id="airVal"></strong></div></div>
+<canvas id="trace" width="1344" height="185" aria-label="Height above datum over the last three seconds"></canvas>
+<div class="pad"><button data-key="Left" aria-label="Move left">◀</button><button data-key="Right" aria-label="Move right">▶</button><button data-key="Down">Down</button><button data-key="Jump">Jump</button></div>
+</div><p class="help">Move with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>. Hold <kbd>Space</kbd> for a full jump. Tap for a short hop. Press <kbd>↓</kbd> to fall faster. <kbd>R</kbd> resets the run.</p>
+<p class="help" id="predict"></p></article>
+<aside class="panel" id="tune"><div class="row"><h2>Handling</h2><small id="modified">Preset</small></div><div id="profiles"></div><p class="desc" id="about"></p><div id="knobs"></div></aside>
+</section>
+<footer class="row"><span>LordRasier &nbsp; / &nbsp; Movement Physics</span><span>Offline · 120 Hz model</span></footer>
+</main>
+<script>
+/* PHYSICS */
+const films=/* FILMS */;
+const el=id=>document.getElementById(id);
+const video=document.querySelector('video'),list=el('items');
+const pad=id=>String(id).padStart(2,'0');
+let current=opening[0],autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches,active=false,shown=[];
+function choose(id){
+ current=id;const [title,,,note]=byId.get(id);
+ video.src='data:video/mp4;base64,'+films[id];
+ video.dataset.id=id;video.playbackRate=Number(el('rate').value);
+ video.setAttribute('aria-label',title);
+ el('tag').textContent=pad(id)+' / '+title;el('note').textContent=note;
+ for(const b of list.querySelectorAll('button')){
+   const on=+b.dataset.id===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+   if(on&&(b.offsetTop<list.offsetTop+list.scrollTop||b.offsetTop+b.clientHeight>list.offsetTop+list.scrollTop+list.clientHeight))list.scrollTop=b.offsetTop-list.offsetTop-list.clientHeight*.4;
+ }
+ if(autoplay&&!active)video.play().catch(()=>{});
+}
+function filter(){
+ const q=el('find').value.trim().toLowerCase(),family=el('family').value;
+ list.replaceChildren();shown=[];
+ let lastTitle='';
+ const ids=family?studyIds:playlist;
+ for(const id of ids){
+     const [name,a,b,hint]=byId.get(id),category=groups[group(id)];
+     if(family && category!==family)continue;
+     if(!(pad(id)+' '+name+' '+a+' '+b+' '+hint).toLowerCase().includes(q))continue;
+     const title=!family&&opening.includes(id)?'Start here':category;
+     if(lastTitle!==title){let head=document.createElement('small');head.textContent=title;list.append(head);lastTitle=title}
+     shown.push(id);
+     const btn=document.createElement('button');
+     btn.innerHTML='<span class="num">'+pad(id)+'</span>'+name;
+     btn.dataset.id=id;btn.classList.toggle('on',current===id);btn.setAttribute('aria-pressed',String(current===id));btn.onclick=()=>choose(id);list.append(btn)
+ }
+ if(!shown.length)list.innerHTML=/^(34|impact absorption)$/.test(q)
+   ?'<p>Study 34 moved to Speed in Motion as 01B · Impact Absorption. For the mechanics of a rebound, look for 35.</p>'
+   :'<p>No results. Try another name or family.</p>';
+ el('total').textContent=shown.length+' / '+studyIds.length;
+}
+for(const g of familyOrder.map(i=>groups[i]))el('family').add(new Option(g,g));
+el('family').onchange=el('find').oninput=filter;
+for(const [id,direction] of [['prev',-1],['next',1]])el(id).onclick=()=>{
+ if(!shown.length)return;
+ const ids=shown;
+ const n=ids.indexOf(current);choose(ids[n<0?0:(n+ids.length+direction)%ids.length])
+};
+video.onclick=el('play').onclick=()=>{autoplay=video.paused;if(autoplay)video.play().catch(()=>{});else video.pause()};
+video.onplay=video.onpause=()=>{el('play').textContent=video.paused?'▶':'Ⅱ';el('play').setAttribute('aria-label',video.paused?'Play':'Pause')};
+el('rate').onchange=e=>video.playbackRate=+e.target.value;
+el('seek').oninput=e=>video.currentTime=+e.target.value;
+filter();choose(current);
+const settings=[
+ ['speed','Run speed',2,12,.25,'H/s'],['accel','Acceleration',4,86,1,'H/s²'],['friction','Ground friction',0,88,1,'H/s²'],
+ ['height','Jump height',.5,3.75,.05,'H'],['rise','Time to apex',.2,.95,.01,'s'],['gravity','Fall gravity',6,65,1,'H/s²'],
+ ['air','Air steering',0,70,1,'H/s²'],['drag','Neutral air friction',0,45,1,'H/s²'],
+ ['coyote','Coyote time',0,.25,.005,'ms'],['buffer','Jump buffer',0,.25,.005,'ms'],['rebound','Restitution',0,.85,.01,'']
+];
+const notes={
+ Precise:'Short stops and fast air corrections. Try walking off a ledge, then jumping just after it.',
+ Momentum:'Low grip preserves speed. Release direction in the air, then try steering against the run.',
+ Heavy:'A short arc and a fast descent. Compare the impact time with Floaty.',
+ Floaty:'A longer rise and light fall gravity. Tap jump to cut the ascent short.',
+ Agile:'Rapid direction changes on the ground and in the air. Turn at the apex.',
+ Bouncy:'A fraction of the impact speed becomes the next launch speed. Watch the peaks decay.'
+};
+const game=el('stage'),ctx=game.getContext('2d'),graph=el('trace').getContext('2d');
+let state,params,trail=[],history=[],topY=0,flight=0,flash=0,keys={},edge=false,last=0,acc=0;
+const fmt=(n,d=2)=>n.toFixed(d);
+function cancel(){keys={};edge=false;document.querySelectorAll('.pressed').forEach(b=>b.classList.remove('pressed'))}
+function reset(){
+ cancel();acc=0;state=window.mpState=createPlayer();trail=[];history=[];topY=flight=flash=0;
+}
+function configure(){
+ const {height,rise,gravity,speed}=params;
+ const down=Math.sqrt(2*height/gravity);
+ el('predict').textContent='Full jump on flat ground at top speed, without a bounce or early release. Launch at '+fmt(2*height/rise)+' H/s with '+fmt(2*height/rise**2)+' H/s² upward-phase gravity. Return in '+fmt(rise+down)+' s over '+fmt(speed*(rise+down))+' H.';
+ for(const [k,,a,z,step,unit] of settings){
+   el(k).value=params[k];el(k+'Value').textContent=(unit==='ms'?Math.round(params[k]*1000):fmt(params[k],step===1?0:2))+' '+unit;
+ }
+}
+function preset(name){
+ params={...presets[name]};el('about').textContent=notes[name];el('modified').textContent='Preset';
+ for(const b of el('profiles').children){b.classList.toggle('on',b.dataset.name===name);b.setAttribute('aria-pressed',String(b.dataset.name===name))}
+ configure();reset();
+}
+for(const [k,name,min,max,step] of settings){
+ const div=document.createElement('div');
+ div.innerHTML='<label for="'+k+'">'+name+'<output id="'+k+'Value"></output></label><input id="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';
+ el('knobs').append(div);el(k).oninput=e=>{params[k]=+e.target.value;el('modified').textContent='Custom';configure()};
+}
+for(const name of Object.keys(presets)){
+ let b=document.createElement('button');b.dataset.name=name;b.textContent=name;b.onclick=()=>preset(name);el('profiles').append(b)
+}
+for(const course of Object.keys(maps))el('course').add(new Option(course,course));
+el('course').onchange=()=>{reset();game.focus({preventScroll:true})};
+el('reset').onclick=()=>{reset();game.focus({preventScroll:true})};
+preset('Precise');
+function tab(lab){
+ active=lab;el('lab').hidden=!lab;el('gallery').hidden=lab;cancel();
+ for(const [b,a] of [['labTab',lab],['galleryTab',!lab]]){
+   el(b).classList.toggle('on',a);el(b).setAttribute('aria-pressed',String(a))
+ }
+ if(lab){video.pause();game.focus({preventScroll:true})}
+ else if(autoplay)video.play().catch(()=>{});
+}
+el('labTab').onclick=()=>tab(true);el('galleryTab').onclick=()=>tab(false);
+const mapping={KeyA:'Left',KeyD:'Right',ArrowLeft:'Left',ArrowRight:'Right',Space:'Jump',ArrowUp:'Jump',KeyW:'Jump',KeyS:'Down',ArrowDown:'Down'};
+function hold(k,down){
+ if(k==='Jump'&&down&&!keys[k])edge=true;
+ keys[k]=down;
+ document.querySelector('[data-key="'+k+'"]').classList.toggle('pressed',down);
+}
+for(const event of ['keydown','keyup'])window.addEventListener(event,e=>{
+ if(!active||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(e.type==='keydown'&&e.target.matches('input,select,button'))return;
+ if(e.code==='KeyR'&&e.type==='keydown'){reset();return}
+ const key=mapping[e.code];if(key){e.preventDefault();hold(key,e.type==='keydown')}
+});
+for(const b of document.querySelectorAll('[data-key]')){
+ b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold(b.dataset.key,true)};
+ b.onlostpointercapture=b.onpointerup=b.onpointercancel=()=>hold(b.dataset.key,false);
+ b.onkeydown=e=>{if(e.code==='Space'||e.code==='Enter'){hold(b.dataset.key,true);e.preventDefault();e.stopPropagation()}};
+ b.onkeyup=e=>{hold(b.dataset.key,false);e.stopPropagation()};
+}
+window.addEventListener('blur',cancel);document.addEventListener('visibilitychange',()=>{cancel();last=0});
+function step(){
+ const was=state.on;
+ tick(state,{axis:(keys.Right?1:0)-(keys.Left?1:0),press:edge,hold:keys.Jump,down:keys.Down},params,el('course').value);
+ edge=false;flash=Math.max(0,flash-DT*5);if(state.impact)flash=1;
+ if(state.time===0){history=[];trail=[];topY=flight=0}
+ if(state.jumped||(!state.on&&was)){flight=0;topY=state.y;trail=[]}
+ if(!state.on){flight+=DT;topY=Math.max(topY,state.y)}
+ else if(was&&Math.abs(state.vx)>.01)topY=Math.max(topY,state.y);
+ if(Math.round(state.time/DT)%3===0){
+   history.push(state.y);if(history.length>120)history.shift();
+   if(!state.on)trail.push([state.x,state.y]);else if(trail.length)trail.shift();
+   if(trail.length>36)trail.shift()
+ }
+}
+function fill(c,x,y,w,h){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function poly(c,points){ctx.beginPath();points.forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();ctx.fillStyle=c;ctx.fill()}
+function dot(c,x,y,r,s=r){ctx.beginPath();ctx.ellipse(x,y,r,s,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+function box(c,x,y,w,h,r=6){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill()}
+function type(c,t,x,y,size=21,align='left'){ctx.fillStyle=c;ctx.textAlign=align;ctx.font='bold '+size+'px Consolas,monospace';ctx.fillText(t,x,y)}
+const lime='#d2fa32',ink='#10212c',cream='#fffdea';
+function cube(x,y,scale){
+ const time=state.time;
+ ctx.save();ctx.translate(x,y);ctx.rotate(-state.angle);
+ const squish=1-.16*flash+(state.on?0:.085*Math.min(1,Math.abs(state.vy)/7));
+ ctx.scale(scale/Math.sqrt(squish),scale*squish);
+ box('#0a1b25',-50,-100,100,100,11);box('#395563',-48,-98,96,94,10);
+ box('#182e3b',-47,-86,94,82,9);box('#0a202c',-40,-73,80,46,8);
+ poly('#142c38',[[-37,-67],[-30,-71],[4,-70],[-11,-31],[-37,-31]]);
+ for(const p of [-18,-2,14]){
+   poly(lime,[[p-7,-88],[p+1,-88],[p+10,-96],[p+2,-96]]);
+   poly('#647f8c',[[p*.47-5,-11],[p*.47,-11],[p*.47+5,-19],[p*.47,-19]])
+ }
+ const joy=state.on?.1:.9,blink=time%3.7>3.55;
+ for(const p of [-17,17]){
+   const dx=p+Math.sign(state.vx)*3;
+   box(lime,dx-7,blink?-49:-55,14,blink?3:14,3);
+   ctx.beginPath();ctx.moveTo(dx-10,-60-joy*3);ctx.quadraticCurveTo(dx,-67-3*joy,dx+10,-60-joy*3);
+   ctx.lineWidth=3.3;ctx.strokeStyle=lime;ctx.stroke()
+ }
+ ctx.beginPath();ctx.moveTo(-7,-37);ctx.quadraticCurveTo(0,-35+joy*6,7,-37);ctx.lineWidth=2;ctx.strokeStyle=lime;ctx.stroke();
+ ctx.restore()
+}
+// The terrain is a side elevation. The top of the ivory strip is the support line.
+function foothills(cam){
+ const drift=cam*11;
+ const ridge=(c,points)=>poly(c,[[0,688],...points.map(([x,y])=>[x-drift,y]),[1344,688]]);
+ ridge('#67a3aa',[[0,429],[148,453],[303,434],[497,477],[645,446],[830,476],[994,438],[1147,459],[1310,426],[1490,446]]);
+ ridge('#82bcb4',[[0,466],[173,488],[358,504],[550,477],[782,515],[1000,486],[1128,492],[1314,469],[1490,455]]);
+ for(const [x0,h] of [[0,97],[42,62],[77,115],[117,79],[168,44],[214,59],[1186,51],[1227,68],[1285,91],[1326,53],[1365,83],[1420,119],[1470,81]]){
+   const x=x0-drift;
+   for(const [lo,hi,r] of [[0,.69,.36],[.31,1,.27]]){
+     poly('#559299',[[x-h*r,550-h*lo],[x,550-h*hi],[x+h*r,550-h*lo]])
+   }
+ }
+ ridge('#649f9e',[[0,519],[165,532],[394,548],[735,570],[1082,549],[1229,531],[1460,507]]);
+}
+// Join consecutive slopes in one polygon per layer to avoid seams at fractional camera positions.
+function track(map,X,Y,unit){
+ const runs=[];
+ for(const [a,h,b,k] of map){
+   const prev=runs.at(-1),last=prev?.at(-1);
+   if(last&&last[0]===a&&last[1]===h)prev.push([b,k]);
+   else runs.push([[a,h],[b,k]]);
+ }
+ for(const run of runs){
+   const profile=run.map(([x,y])=>[X(x),Y(y)]);
+   const first=profile[0][0],last=profile.at(-1)[0];
+   poly('#203846',[...profile,[last,690],[first,690]]);
+   for(const [color,depth] of [['#112634',.26],['#83aaa9',.14],['#fffbe4',.09]]){
+     poly(color,[...profile,...profile.slice().reverse().map(([x,y])=>[x,y+depth*unit])]);
+   }
+ }
+}
+function paint(){
+ const ratio=96,base=550,cam=clamp(state.x-5,0,10);
+ const X=x=>(x-cam)*ratio,Y=y=>base-y*ratio;
+ const sky=ctx.createLinearGradient(0,0,0,500);sky.addColorStop(0,'#85cfd7');sky.addColorStop(1,'#eaf1dc');fill(sky,0,0,1344,688);
+ dot(cream,1104,137,61);
+ for(let n=-1;n<6;n++){
+  const x=n*376+68-22*cam,y=162+Math.cos(n*3)*54;
+  poly('#7fb1bb',[[x-474,465],[x-129,y+48],[x,y],[x+441,465]]);
+  poly('#6391a5',[[x,y],[x+77,y+95],[x+44,y+94],[x+184,465],[x+441,465]]);
+  poly('#f5faec',[[x-129,y+48],[x,y],[x+100,y+(465-y)*.23],[x+27,y+30],[x,y+41],[x-25,y+28],[x-60,y+45]])
+ }
+ for(let j=0;j<2;j++)poly(['#507f91','#3f6579'][j],[[0,520],...Array.from({length:19},(_,i)=>[i*76,349+j*50+Math.sin(i*1.34+cam*.23+j)*29]),[1344,520]]);
+ foothills(cam);
+ track(maps[el('course').value],X,Y,ratio);
+ const floor=sampleFloor(maps[el('course').value],state.x);
+ if(floor.y>=0){ctx.save();ctx.translate(X(state.x),Y(floor.y));ctx.rotate(-floor.angle);dot('#46666d',0,4,47.5/(1+(state.y-floor.y)*.4),3.4);ctx.restore()}
+ for(const [i,[x,y]] of trail.entries())if(i%3===0){dot('#34596c',X(x),Y(y+.44),6);dot(lime,X(x),Y(y+.44),3.8)}
+ cube(X(state.x),Y(state.y),ratio/100);
+ box(ink,26,23,230,54,8);type(lime,state.on?'GROUND':'AIR',46,58,24);type(cream,Math.round(state.angle*180/Math.PI)+'°',232,58,23,'right');
+ box(ink,1042,23,276,54,8);type(cream,'VY  '+fmt(state.vy)+' H/s',1183,58,24,'center');
+ el('speedVal').textContent=fmt(Math.abs(state.vx));el('yVal').textContent=fmt(state.y);
+ el('peakVal').textContent=fmt(topY);el('airVal').textContent=fmt(flight);
+ graph.clearRect(0,0,1344,185);
+ graph.fillStyle='#a8c3ca';graph.font='bold 20px Consolas,monospace';graph.fillText('HEIGHT  /  H',31,42);graph.fillText('LAST  3 s',31,81);graph.fillText('X  '+fmt(state.x)+' H',31,137);
+ for(let i=0;i<=3;i++){
+  graph.fillStyle='#33505d';graph.fillRect(238+i*354,24,2,132);graph.fillRect(238,24+i*44,1063,2)
+ }
+ graph.beginPath();history.forEach((h,i)=>graph.lineTo(1300-(history.length-1-i)*(1062/119),156-22*h));
+ graph.lineWidth=5;graph.strokeStyle=lime;graph.stroke()
+}
+function loop(now){
+ const elapsed=last?Math.min(.1,(now-last)/1000):0;last=now;
+ if(active){acc+=elapsed;while(acc>=DT){step();acc-=DT}paint()}
+ else if(video.readyState>=1){
+   el('seek').value=video.currentTime;el('clock').textContent=fmt(video.currentTime)+' s';
+ }
+ requestAnimationFrame(loop)
+}
+requestAnimationFrame(loop)
+</script>
+</html>
