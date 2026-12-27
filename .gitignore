@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+node_modules/
+*.blend[0-9]
+/frames/
+/encoded/
+/traces.json
+/studies.blend
+/studio.html
+/cover.png

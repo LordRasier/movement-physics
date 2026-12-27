@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.mp4 binary
+*.blend binary
+/demo/*.html -text -diff linguist-generated=true

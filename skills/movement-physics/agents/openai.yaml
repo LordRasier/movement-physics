@@ -1,0 +1,4 @@
+interface:
+  display_name: "Movement Physics"
+  short_description: "Tune jumps, slopes, landings and character control"
+  default_prompt: "Use $movement-physics to measure the movement problem, choose a technique and verify it against a baseline replay."
