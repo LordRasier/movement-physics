@@ -2,7 +2,7 @@
 
 **Design how movement feels.** A Codex skill for measuring, designing and tuning character movement in 2D and 3D games.
 
-**v0.2** · [Install](#install) · [Offline studio](demo/index.html) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
+**v0.2** · [Install](#install) · [Offline studio](demo/index.html) · [Alpine Relay](#alpine-relay) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
 
 ## Start with a test
 
@@ -14,6 +14,16 @@ Open the downloaded [offline studio](demo/index.html) in a browser that supports
 4. Watch **41 · Air Friction**. Release the direction in the lab, then try turning against your motion. Tune neutral drag and air steering independently.
 
 Move with the arrow keys or A/D. Hold Space for a full jump, tap for a short arc and hold down for a faster descent. Press R to restart. On touchscreens, hold the on-screen buttons. Click the track after editing a slider to return keyboard focus. Preset buttons restore all eleven settings. The X reading beside the height plot gives your horizontal position in standing heights (H).
+
+## Alpine Relay
+
+[Download the playable platformer](demo/alpine-relay.html) · [Source, controls and measured results](examples/alpine-relay)
+
+Open the downloaded HTML file in a browser. Start with **1** for the original controller, then **2** for the tuned one. Move with the arrow keys and jump with Space. Try to stop at the first sign. Both controllers reach the same top speed, but the stopping distance changes from **2.25 H to 0.375 H**.
+
+**Replay A/B** runs your inputs on both controllers. Try **Late edge jump** to see a press arrive 75 ms after support loss. Then try **Full course · A timing** to see the tradeoff. The tuned controller comes down sooner, so a successful takeoff in A can fall short in B.
+
+[![The same late press leaves the original pilot below the ledge while the tuned pilot clears it.](media/alpine-relay.png)](demo/alpine-relay.html)
 
 ## Install
 
