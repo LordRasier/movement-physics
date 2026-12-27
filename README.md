@@ -2,7 +2,7 @@
 
 **Design how movement feels.** A Codex skill for measuring, designing and tuning character movement in 2D and 3D games.
 
-**v0.2** · [Install](#install) · [Offline studio](demo/index.html) · [Alpine Relay](#alpine-relay) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
+**v0.2** · [Install](#install) · [Offline studio](demo/index.html) · [Alpine Relay](#alpine-relay) · [Unity replay](#unity-controller-test) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
 
 ## Start with a test
 
@@ -24,6 +24,21 @@ Open the downloaded HTML file in a browser. Start with **1** for the original co
 **Replay A/B** runs your inputs on both controllers. Try **Late edge jump** to see a press arrive 75 ms after support loss. Then try **Full course · A timing** to see the tradeoff. The tuned controller comes down sooner, so a successful takeoff in A can fall short in B.
 
 [![The same late press leaves the original pilot below the ledge while the tuned pilot clears it.](media/alpine-relay.png)](demo/alpine-relay.html)
+
+## Unity controller test
+
+[Open the recorded comparison](demo/unity-replay.html) after downloading the HTML file. Select column **12** to compare the same 200 ms run-up in an existing Unity 2D prototype. The original capsule clips the underside of the first platform. The tuned controller checks for clearance, slides past the corner and lands on top.
+
+| Controller | Successful takeoff timings |
+| --- | ---: |
+| Original | 11 / 17 |
+| Tuned with corner correction disabled | 12 / 17 |
+| Tuned with the original jump height calculation | 14 / 17 |
+| Tuned | 14 / 17 |
+
+The sweep delays takeoff from 0 to 16 physics steps at 60 Hz. Both versions finish the three-platform climb with the same inputs. These results describe a single room. The replay contains recorded movement data and a schematic view of the geometry. It runs offline without the Unity project.
+
+For a closer look, compare [06 Parabolic Jump](skills/movement-physics/references/jump.md), [26 Coyote Time and 28 Head Corner Correction](skills/movement-physics/references/precision.md). Run `node tests/unity-replay.cjs` with Playwright and Chrome to check the viewer.
 
 ## Install
 
