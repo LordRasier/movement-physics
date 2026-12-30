@@ -2,7 +2,22 @@
 
 **Design how movement feels.** A Codex skill for measuring, designing and tuning character movement in 2D and 3D games.
 
-**v0.2** · [Install](#install) · [Offline studio](demo/index.html) · [Alpine Relay](#alpine-relay) · [Unity replay](#unity-controller-test) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
+**[v1.0.0](CHANGELOG.md)** · [Watch in 60 fps](media/Movement-Isolation.mp4) · [Install](#install) · [Offline studio](demo/index.html) · [Alpine Relay](#alpine-relay) · [Unity replay](#unity-controller-test) · [Overview video](media/Movement-Physics.mp4) · [Blender scenes](examples/Movement-Physics.blend) · [44 studies](#motion-studies) · [Build in Blender](#reproduce-the-studies) · [Sources](skills/movement-physics/references/sources.md) · [MIT](LICENSE)
+
+## Same speed, different landing
+
+Both pilots reach the crest at **9.4 body heights per second**. The pilot on the left leaves horizontally. The pilot on the right keeps the ramp angle and rises almost one body height above the crest.
+
+[![Two gray pilots leave the same ramp with a level exit and a tangent exit. Watch the four movement comparisons.](media/ramp-launch.gif)](media/Movement-Isolation.mp4)
+
+[Watch all four comparisons · 16 seconds · 60 fps](media/Movement-Isolation.mp4)
+
+| Start | Experiment | What to watch |
+| --- | --- | --- |
+| 0:00 | [Braking](skills/movement-physics/references/ground.md) | Reverse input stops forward motion in 1.76 body heights. Coasting takes 5.79. |
+| 0:04 | [Jump timing](skills/movement-physics/references/precision.md) | A press arrives 75 ms after leaving the edge. A second press arrives just before landing. |
+| 0:08 | [Ramp launch](skills/movement-physics/references/slopes.md) | The direction of the exit velocity changes the landing point. |
+| 0:12 | [Moving supports](skills/movement-physics/references/platforms.md) | Both pilots inherit motion from a rotating deck. One settles on a rising pad and the other rebounds. |
 
 ## Start with a test
 
@@ -49,6 +64,8 @@ Copy the [movement-physics directory](skills/movement-physics) into your Codex s
 > Use $movement-physics to tune a 3D controller that briefly loses contact on a descending slope. Preserve intentional ramp launches. Test the angle limit, input timing and takeoff velocity.
 
 ## Scope
+
+If a jump or landing feels wrong, [trace the first tick that diverges](skills/movement-physics/references/diagnose.md). To learn the techniques in sequence, follow the [study tour](skills/movement-physics/references/study.md).
 
 The core skill covers **40 techniques across seven families** and four integration circuits. Start with a measurable goal, retain a baseline, tune one rule and replay it in the real level. Read the [profile table and equations](skills/movement-physics/references/design.md) and [controller protocol](skills/movement-physics/references/controller.md) for units and test cases.
 

@@ -2,7 +2,7 @@
 
 ## 06 Parabolic Jump
 
-**A** 1.20 H peak · **B** 2.70 H peak · **Measure** foot height
+1.20 H peak vs 2.70 H peak · foot height
 
 **Apply** Pick target height and rise time. Solve v₀ = 2h/U and g = 2h/U². Set vertical speed once, integrate gravity, then resolve the sweep.
 
@@ -12,7 +12,7 @@
 
 ## 07 Variable Jump Height
 
-**A** Full arc · **B** Release early · **Measure** foot height
+Full arc vs Release early · foot height
 
 **Apply** On the first release while rising, multiply remaining upward speed by a cut factor between 0 and 1. Keep full ascent for a held press.
 
@@ -22,7 +22,7 @@
 
 ## 08 Charged Jump
 
-**A** Tap · **B** Hold 0.60 s · **Measure** foot height
+Tap vs Hold 0.60 s · foot height
 
 **Apply** Track grounded hold duration. Map a clamped charge fraction to desired height or launch energy. Fire once on release. Supply a minimum tap and a maximum charge.
 
@@ -32,7 +32,7 @@
 
 ## 09 Running Jump
 
-**A** Fixed takeoff · **B** Run-up boost · **Measure** foot height
+Fixed takeoff vs Run-up boost · foot height
 
 **Apply** Measure pre-launch ground speed relative to support. Map a bounded speed fraction to bonus lift. Solve the new launch from the target height.
 
@@ -42,7 +42,7 @@
 
 ## 10 Double Jump
 
-**A** Second press ignored · **B** Second impulse · **Measure** foot height
+Second press ignored vs Second impulse · foot height
 
 **Apply** Give airborne movement an explicit jump budget. Consume a fresh press to replace vertical speed with a second launch. Refill on confirmed landing.
 
@@ -52,7 +52,7 @@
 
 ## 11 Wall Jump
 
-**A** Contact only · **B** Kick away · **Measure** foot height
+Contact only vs Kick away · foot height
 
 **Apply** Select a valid wall normal. On a fresh press, set a controlled outward velocity plus upward launch. Limit immediate steering back for a short window if needed.
 

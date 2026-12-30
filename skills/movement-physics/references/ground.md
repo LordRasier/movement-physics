@@ -4,7 +4,7 @@ Use 01–03 for changes to the speed curve or stopping distance. If the trajecto
 
 ## 01 Ground Acceleration
 
-**A** Instant speed · **B** 0.75 s ramp · **Measure** horizontal velocity
+Instant speed vs 0.75 s ramp · horizontal velocity
 
 **Apply** Use when reaching cruise feels abrupt or sluggish. Approach the signed target speed by at most a·dt per tick. With analog input, scale the target by stick magnitude.
 
@@ -14,7 +14,7 @@ Use 01–03 for changes to the speed curve or stopping distance. If the trajecto
 
 ## 02 Ground Friction
 
-**A** Long coast · **B** High friction · **Measure** horizontal velocity
+Long coast vs High friction · horizontal velocity
 
 **Apply** When the stick enters the dead zone, approach zero by friction·dt. Separate the resting threshold from moving traction.
 
@@ -24,7 +24,7 @@ Use 01–03 for changes to the speed curve or stopping distance. If the trajecto
 
 ## 03 Active Braking
 
-**A** Coast · **B** Counterinput · **Measure** horizontal velocity
+Coast vs Counterinput · horizontal velocity
 
 **Apply** Detect dot(desired, velocity) below zero. Decelerate toward rest using the counterinput rate. Only apply reverse acceleration for the unused fraction of the tick.
 
@@ -36,7 +36,7 @@ Use 01–03 for changes to the speed curve or stopping distance. If the trajecto
 
 **Related** For a visible skid at the measured contact, pair with `speed-in-motion` 08. Confirm that switching off those effects leaves the lateral offset unchanged.
 
-**A** High grip · **B** Low grip · **Measure** lateral offset
+High grip vs Low grip · lateral offset
 
 **Apply** Split planar velocity into forward and lateral components on the support plane. Approach target lateral velocity with gain 1 − exp(−dt/τ). Larger τ preserves more side slip.
 
@@ -46,7 +46,7 @@ Use 01–03 for changes to the speed curve or stopping distance. If the trajecto
 
 ## 05 Momentum Preservation
 
-**A** Reset on takeoff · **B** Keep horizontal speed · **Measure** horizontal velocity
+Reset on takeoff vs Keep horizontal speed · horizontal velocity
 
 **Apply** At takeoff carry the permitted horizontal velocity into the air, relative to the previous support. Leave vertical launch to the jump rule.
 

@@ -4,7 +4,7 @@ Measure the normal velocity at contact, delay before control returns and lateral
 
 ## 35 Bounce & Restitution
 
-**A** No rebound · **B** Restitution 0.68 · **Measure** foot height
+No rebound vs Restitution 0.68 · foot height
 
 **Apply** At impact decompose relative velocity. Reverse and scale only the approaching normal component by restitution. Keep tangential friction independent. Suppress tiny rebounds.
 
@@ -14,7 +14,7 @@ Measure the normal velocity at contact, delay before control returns and lateral
 
 ## 36 Landing Recovery
 
-**A** Immediate run · **B** 0.48 s recovery · **Measure** horizontal velocity
+Immediate run vs 0.48 s recovery · horizontal velocity
 
 **Apply** Use relative impact speed to select a bounded recovery duration. Specify the affected inputs, cancellation rules and buffering policy. Start once on landing.
 
@@ -24,7 +24,7 @@ Measure the normal velocity at contact, delay before control returns and lateral
 
 ## 37 Landing Brake
 
-**A** Normal traction · **B** Grip on reversal · **Measure** horizontal velocity
+Normal traction vs Grip on reversal · horizontal velocity
 
 **Apply** Raise the braking rate for a short window when a new landing coincides with reverse intent. Preserve the incoming tangent until the brake rule acts.
 

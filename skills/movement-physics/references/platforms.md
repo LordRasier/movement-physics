@@ -2,7 +2,7 @@
 
 ## 38 Platform Carry
 
-**A** No transport · **B** Ride the deck · **Measure** horizontal travel
+No transport vs Ride the deck · horizontal travel
 
 **Apply** Store the support ID and previous local contact point. Transform it with the new platform pose each tick and apply displacement once before player movement. Sweep against obstacles.
 
@@ -12,7 +12,7 @@
 
 ## 39 Velocity Inheritance
 
-**A** Release at rest · **B** Inherit platform speed · **Measure** horizontal velocity
+Release at rest vs Inherit platform speed · horizontal velocity
 
 **Apply** At detachment choose how much support point velocity to inherit. Convert relative speed to world speed exactly once. Keep upward and lateral inheritance independently adjustable.
 
@@ -22,7 +22,7 @@
 
 ## 40 Lift Momentum Storage
 
-**A** Immediate expiry · **B** 120 ms memory · **Measure** horizontal velocity
+Immediate expiry vs 120 ms memory · horizontal velocity
 
 **Apply** Cache the last valid support velocity with support ID and timestamp. After an abrupt stop, allow one qualifying jump to consume it during a short window. Clear on support change.
 

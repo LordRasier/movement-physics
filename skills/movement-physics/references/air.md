@@ -2,7 +2,7 @@
 
 ## 12 Asymmetric Gravity
 
-**A** Same gravity · **B** Faster descent · **Measure** vertical velocity
+Same gravity vs Faster descent · vertical velocity
 
 **Apply** Preserve launch speed and rise gravity. Switch to a different gravity at the upward zero crossing. Split the crossing tick for accurate apex height.
 
@@ -12,7 +12,7 @@
 
 ## 13 Fast Fall
 
-**A** No down action · **B** Down after peak · **Measure** vertical velocity
+No down action vs Down after peak · vertical velocity
 
 **Apply** While falling, allow a down action to increase gravity or select a faster target fall speed. Define whether releasing down ends the effect.
 
@@ -22,7 +22,7 @@
 
 ## 14 Terminal Velocity
 
-**A** Uncapped · **B** 3.2 H/s limit · **Measure** vertical velocity
+Uncapped vs 3.2 H/s limit · vertical velocity
 
 **Apply** Limit the gravity-axis component after applying acceleration. Integrate the fraction before hitting the cap and coast for the remainder where precision matters.
 
@@ -32,7 +32,7 @@
 
 ## 15 Apex Hang
 
-**A** Uniform gravity · **B** Half gravity at peak · **Measure** foot height
+Uniform gravity vs Half gravity at peak · foot height
 
 **Apply** Near the peak, use a small upward-speed band to lower gravity. Restore it when the descending velocity leaves the band. Use a maximum duration.
 
@@ -42,7 +42,7 @@
 
 ## 16 Gliding
 
-**A** Free fall · **B** Hold glide · **Measure** foot height
+Free fall vs Hold glide · foot height
 
 **Apply** On held glide while falling, approach a lower descent speed and preserve controlled planar travel. Restore normal fall on release.
 
@@ -52,7 +52,7 @@
 
 ## 17 Air Control
 
-**A** Weak steering · **B** Strong steering · **Measure** horizontal velocity
+Weak steering vs Strong steering · horizontal velocity
 
 **Apply** Apply a bounded change toward the requested planar air velocity. Keep neutral friction separate. Tune reversal time from the desired midair correction distance.
 
@@ -62,7 +62,7 @@
 
 ## 18 Apex Control Boost
 
-**A** Uniform steering · **B** Extra apex steering · **Measure** horizontal velocity
+Uniform steering vs Extra apex steering · horizontal velocity
 
 **Apply** Multiply steering gain only while the absolute vertical velocity lies inside an apex band. Smooth the edges if the stick response feels discontinuous.
 
@@ -72,7 +72,7 @@
 
 ## 41 Air Friction
 
-**A** No air drag · **B** Neutral drag · **Measure** horizontal velocity
+No air drag vs Neutral drag · horizontal velocity
 
 **Apply** When airborne input is neutral, approach zero planar speed by a chosen drag rate. Bypass neutral drag while steering. Define dead-zone and launch exclusions.
 

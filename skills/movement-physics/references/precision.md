@@ -2,7 +2,7 @@
 
 ## 26 Coyote Time
 
-**A** No grace · **B** 100 ms grace · **Measure** foot height
+No grace vs 100 ms grace · foot height
 
 **Apply** Start a short grace timer when the last valid floor is lost without jumping. Accept a fresh press in the window and consume both grace and press atomically.
 
@@ -12,7 +12,7 @@
 
 ## 27 Jump Buffering
 
-**A** Discard early press · **B** 120 ms buffer · **Measure** foot height
+Discard early press vs 120 ms buffer · foot height
 
 **Apply** Store the timestamp of an unconsumed jump press. At confirmed landing recheck its age and launch immediately if still eligible. Clear on consumption, expiry or reset.
 
@@ -22,7 +22,7 @@
 
 ## 28 Head Corner Correction
 
-**A** Head blocked · **B** Nudge clear · **Measure** foot height
+Head blocked vs Nudge clear · foot height
 
 **Apply** During upward contact at one head corner, try the smallest clear lateral offset up to a defined budget. Sweep the offset and remaining rise. Leave centered ceiling hits blocked.
 
@@ -32,7 +32,7 @@
 
 ## 29 Ledge Assistance
 
-**A** Near miss · **B** Catch the lip · **Measure** foot height
+Near miss vs Catch the lip · foot height
 
 **Apply** On a descending near miss, require a reachable top, foot overlap and a clear landing capsule. Lift within a small vertical budget and settle onto that support.
 
@@ -42,7 +42,7 @@
 
 ## 30 Corner Clipping
 
-**A** Full foot block · **B** Toe clearance · **Measure** horizontal travel
+Full foot block vs Toe clearance · horizontal travel
 
 **Apply** During ascent allow a small toe overlap at an otherwise clear top corner. Sweep the remaining route and resolve only the narrow lower portion. Require forward intent.
 
@@ -52,7 +52,7 @@
 
 ## 31 Semi-Solid Assistance
 
-**A** Below surface · **B** Assist through top · **Measure** foot height
+Below surface vs Assist through top · foot height
 
 **Apply** For a one-way platform, track the previous foot height and relative vertical velocity. Optionally complete a tiny shortfall near the apex when jump is held and headroom is clear.
 
@@ -62,7 +62,7 @@
 
 ## 32 Ledge Protection
 
-**A** Walk off · **B** Hold crouch · **Measure** horizontal travel
+Walk off vs Hold crouch · horizontal travel
 
 **Apply** While a safe-walk modifier is held, predict support under the leading foot. Trim the step to the last supported point. In 3D keep motion parallel to the ledge.
 
@@ -72,7 +72,7 @@
 
 ## 33 Wall Jump Forgiveness
 
-**A** Contact required · **B** 0.15 H margin · **Measure** horizontal travel
+Contact required vs 0.15 H margin · horizontal travel
 
 **Apply** Accept a wall kick within a small lateral distance if the wall normal, input direction and line of sight qualify. Reuse the normal kick after eligibility passes.
 

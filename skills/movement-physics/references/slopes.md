@@ -2,7 +2,7 @@
 
 ## 19 Slope Acceleration
 
-**A** Constant pace · **B** Gravity on slope · **Measure** path speed
+Constant pace vs Gravity on slope · path speed
 
 **Apply** Derive a downhill tangent by projecting gravity onto the plane. Add its signed component to speed along the route. Cap speed and provide player drive if an uphill section should remain traversable.
 
@@ -12,7 +12,7 @@
 
 ## 20 Ground Snapping
 
-**A** Free at the lip · **B** Follow the slope · **Measure** support gap
+Free at the lip vs Follow the slope · support gap
 
 **Apply** After losing a recent walkable contact, probe a bounded distance opposite up. Snap only when the new normal is safe and no jump or intentional launch is active. Remove separating speed relative to support.
 
@@ -22,7 +22,7 @@
 
 ## 21 Ramp Launch
 
-**A** Follow crest · **B** Keep tangent · **Measure** foot height
+Follow crest vs Keep tangent · foot height
 
 **Apply** At a convex crest choose whether to keep the incoming tangent or adhere to the next plane. For a launch carry its upward speed and suppress snap until separating motion ends.
 
@@ -32,7 +32,7 @@
 
 ## 22 Slope Limit
 
-**A** 30 degree limit · **B** 55 degree limit · **Measure** foot height
+30 degree limit vs 55 degree limit · foot height
 
 **Apply** Classify support using dot(n,up) ≥ cos(maxAngle). Block upward traversal on steeper surfaces but preserve valid lateral or downhill movement.
 
@@ -42,7 +42,7 @@
 
 ## 23 Slope Sliding
 
-**A** Static grip · **B** Slide at rest · **Measure** horizontal velocity
+Static grip vs Slide at rest · horizontal velocity
 
 **Apply** When input is neutral, compare downhill acceleration with available static grip. If exceeded, integrate the residual tangent acceleration and limit speed.
 
@@ -52,7 +52,7 @@
 
 ## 24 Surface-Normal Jump
 
-**A** World up · **B** Surface normal · **Measure** horizontal velocity
+World up vs Surface normal · horizontal velocity
 
 **Apply** Choose a launch direction interpolated between world up and the contact normal, then normalize it. Keep impulse magnitude fixed and account for preexisting velocity once.
 
@@ -62,7 +62,7 @@
 
 ## 25 Step Handling
 
-**A** 0.18 H limit · **B** 0.45 H limit · **Measure** foot height
+0.18 H limit vs 0.45 H limit · foot height
 
 **Apply** For a grounded obstruction, sweep up within the step allowance, forward by the requested distance, then down to a walkable top. Reject blocked headroom and unsupported destinations.
 
